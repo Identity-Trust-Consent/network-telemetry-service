@@ -18,8 +18,8 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 public class TelemetryController {
   private static final List<String> TRUST_SIGNALS = List.of(
-      "DEVICE_RECOGNIZED", "DEVICE_POSTURE", "DEVICE_SESSION_CONTINUITY",
-      "NETWORK_REPUTATION", "APPROVED_NETWORK", "LOCATION_CHECK",
+      "DEVICE_POSTURE",
+      "NETWORK_REPUTATION",
       "IMPOSSIBLE_TRAVEL_CLEAR", "ANONYMOUS_NETWORK_CLEAR",
       "ACTIVITY_CHECK", "BASELINE_CHECK");
   private static final List<String> INCIDENT_SIGNALS = List.of(

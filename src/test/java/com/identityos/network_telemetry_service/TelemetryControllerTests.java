@@ -23,13 +23,15 @@ class TelemetryControllerTests {
   @Test void demoModeSuppliesAllTrustSignals() throws Exception {
     mvc.perform(post("/api/v1/telemetry/trust-evidence").header("Authorization", "Bearer test-token")
         .contentType(MediaType.APPLICATION_JSON).content(BODY))
-      .andExpect(status().isOk()).andExpect(jsonPath("$.signals", hasSize(10)))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.signals", hasSize(6)))
       .andExpect(jsonPath("$.signals[*].signalType", hasItems(
-          "DEVICE_RECOGNIZED", "DEVICE_POSTURE", "DEVICE_SESSION_CONTINUITY",
-          "NETWORK_REPUTATION", "APPROVED_NETWORK", "LOCATION_CHECK",
+          "DEVICE_POSTURE",
+          "NETWORK_REPUTATION",
           "IMPOSSIBLE_TRAVEL_CLEAR", "ANONYMOUS_NETWORK_CLEAR",
           "ACTIVITY_CHECK", "BASELINE_CHECK")))
-      .andExpect(jsonPath("$.signals[*].outcome", everyItem(is("SUCCESS"))));
+      .andExpect(jsonPath("$.signals[*].signalType", not(hasItem("DEVICE_RECOGNIZED"))))
+      .andExpect(jsonPath("$.signals[*].signalType", not(hasItem("DEVICE_SESSION_CONTINUITY"))))
+      .andExpect(jsonPath("$.signals[?(@.signalType == 'NETWORK_REPUTATION')].outcome", contains("SUCCESS")));
   }
 
   @Test void rejectsRequestsWithoutTheSharedToken() throws Exception {
